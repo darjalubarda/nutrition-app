@@ -12,7 +12,8 @@ from app.core.config import settings
 from app.db.base import Base
 
 # Import all models here for Alembic to detect them
-# from app.models.user import User
+from app.models.user import User
+from app.models.magic_link_token import MagicLinkToken
 # from app.models.food import Food
 # from app.models.meal import Meal, MealItem
 # from app.models.goal import UserGoal

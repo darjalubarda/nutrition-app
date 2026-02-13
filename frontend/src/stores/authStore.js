@@ -1,21 +1,32 @@
 import { create } from 'zustand'
 
-const useAuthStore = create((set) => ({
+const useAuthStore = create((set, get) => ({
   user: null,
-  token: localStorage.getItem('token') || null,
+  accessToken: localStorage.getItem('access_token') || null,
+  refreshToken: localStorage.getItem('refresh_token') || null,
 
-  setAuth: (user, token) => {
-    localStorage.setItem('token', token)
-    set({ user, token })
+  setAuth: (user, accessToken, refreshToken) => {
+    localStorage.setItem('access_token', accessToken)
+    localStorage.setItem('refresh_token', refreshToken)
+    set({ user, accessToken, refreshToken })
+  },
+
+  setUser: (user) => {
+    set({ user })
   },
 
   clearAuth: () => {
-    localStorage.removeItem('token')
-    set({ user: null, token: null })
+    localStorage.removeItem('access_token')
+    localStorage.removeItem('refresh_token')
+    set({ user: null, accessToken: null, refreshToken: null })
   },
 
   isAuthenticated: () => {
-    return !!localStorage.getItem('token')
+    return !!get().accessToken
+  },
+
+  getAccessToken: () => {
+    return get().accessToken || localStorage.getItem('access_token')
   },
 }))
 
